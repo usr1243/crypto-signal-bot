@@ -12,7 +12,7 @@ Ein Kollege kennt sich mit Kursen aus, kann aber nicht den ganzen Tag vor dem Bi
 
 ### Lösung
 
-Der Bot rechnet rund 25 Kennzahlen und 16 Kursmuster aus und fasst sie zu einer Punktzahl von −100 bis +100 zusammen. Zu jeder Punktzahl lässt sich nachlesen, woher sie kommt. Passt eine Lage, schickt er eine Nachricht über Telegram.
+Der Bot rechnet 13 Kennzahlen aus, sucht nach 16 Kursmustern und fasst alles zu einer Punktzahl von −100 bis +100 zusammen. Zu jeder Punktzahl lässt sich nachlesen, woher sie kommt. Passt eine Lage, schickt er eine Nachricht über Telegram.
 
 Eine KI liest zusätzlich Nachrichten und Wirtschaftszahlen. Sie darf einen Vorschlag kleiner machen oder stoppen. Selbst einen Kauf auslösen kann sie nicht, das lässt der Aufbau des Programms nicht zu.
 
@@ -32,7 +32,7 @@ A friend knows his way around prices but cannot sit in front of a screen all day
 
 ### Solution
 
-The bot works out about 25 indicators and 16 chart patterns and combines them into a score from −100 to +100. For every score you can read where it comes from. When a situation fits, it sends a message on Telegram.
+The bot works out 13 indicators, looks for 16 chart patterns and combines everything into a score from −100 to +100. For every score you can read where it comes from. When a situation fits, it sends a message on Telegram.
 
 An AI model also reads news and economic figures. It may shrink a suggestion or stop it. It cannot trigger a purchase, because the program is not built to allow that.
 
