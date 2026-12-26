@@ -133,3 +133,36 @@ def send_telegram_with_actions(text: str, signal_id: int) -> bool:
     )
     resp.raise_for_status()
     return True
+
+
+def _actions_enabled() -> bool:
+    """Ob Signal-Nachrichten die Buttons [Ausfuehren][Ignorieren][Spaeter]
+    bekommen (send_telegram_with_actions) oder nur reinen Text (send_telegram).
+
+    Bis zum 2026-09-07 war send_telegram_with_actions fertig implementiert
+    (inkl. Callback-Handler in telegram_listener.py), aber von run_loop.py nie
+    aufgerufen -- die Buttons existierten im Code, kamen aber nie beim Nutzer
+    an. Jetzt an: sobald entweder ein echtes Boersenkonto verbunden ist
+    (EXCHANGE_API_KEY/SECRET gesetzt) ODER das Feature explizit zum Testen
+    freigeschaltet wurde (TELEGRAM_ACTIONS_ENABLED=true). Vorher bleibt es bei
+    reinem Text -- ein Button, der nichts ausloesen kann (kein Konto
+    verbunden), waere nur eine Behauptung ohne Funktion dahinter.
+
+    Wichtig: das hier entscheidet NUR ueber die Buttons. Ob ein Klick auf
+    "Ausfuehren" tatsaechlich eine echte Order sendet, entscheidet weiterhin
+    ausschliesslich execution.live_trading_enabled() (LIVE_TRADING_ENABLED=true)
+    -- unabhaengig davon simuliert execution.place_order() sicher, siehe
+    execution.py.
+    """
+    if os.environ.get("TELEGRAM_ACTIONS_ENABLED", "false").lower() == "true":
+        return True
+    return bool(os.environ.get("EXCHANGE_API_KEY")) and bool(os.environ.get("EXCHANGE_API_SECRET"))
+
+
+def send_signal_message(text: str, signal_id: int) -> bool:
+    """Signal-Nachricht verschicken -- mit Buttons, sobald _actions_enabled()
+    zutrifft, sonst reiner Text wie bisher. Einziger Aufrufer: run_loop.py,
+    damit die Entscheidung Buttons-oder-nicht an genau einer Stelle steht."""
+    if _actions_enabled():
+        return send_telegram_with_actions(text, signal_id)
+    return send_telegram(text)

@@ -28,7 +28,7 @@ from dotenv import load_dotenv
 from . import db, paper_trading
 from .adapters.crypto_ccxt import CCXTAdapter
 from .main import DB_PATH, generate_signal
-from .notify import format_signal_message, send_telegram
+from .notify import format_signal_message, send_signal_message, send_telegram
 from .paper_trading import daily_macro_briefing, weekly_report
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -82,7 +82,10 @@ def signal_job(symbol: str, timeframe: str, exchange_id: str, with_macro: bool, 
 
         _heartbeat_stats["candidates"] += 1
         message = format_signal_message(result.signal, result.proposal, macro=result.macro, macro_enabled=with_macro)
-        send_telegram(message)
+        # send_signal_message setzt automatisch Buttons [Ausfuehren][Ignorieren]
+        # [Spaeter] dazu, sobald ein Boersenkonto verbunden ist oder das Feature
+        # zum Testen freigeschaltet wurde -- siehe notify._actions_enabled().
+        send_signal_message(message, result.signal_id)
 
         if result.proposal:
             # Sperre sitzt in paper_trading.open_trade() selbst (gibt None statt
